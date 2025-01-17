@@ -10,3 +10,8 @@ cc_library_shared {
     srcs: ["liboemcrypto_shim.cpp"],
     vendor: true,
 }
+
+cc_library {
+    name: "libgui_shim_miuicamera",
+    srcs: ["libgui_shim_miuicamera.c"],
+}
