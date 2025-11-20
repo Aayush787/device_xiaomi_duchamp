@@ -397,6 +397,8 @@ $(call soong_config_set_bool,android_hardware_mediatek_usb,audio_accessory_suppo
 $(call inherit-product, vendor/qcom/opensource/vibrator/vibrator-vendor-product.mk)
 
 # Wifi
+$(call soong_config_set_bool,wpa_supplicant_8,wifi_disable_multi_akm,true)
+
 PRODUCT_PACKAGES += \
     android.hardware.wifi-service \
     hostapd \
