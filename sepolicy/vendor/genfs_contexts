@@ -41,3 +41,13 @@ genfscon sysfs /devices/platform/charger/power_supply/usb/wakeup                
 genfscon sysfs /devices/platform/goodix_ts.0/wakeup                                                                     u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/odm/odm:xiaomi_fingerprint/wakeup                                                      u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/11012000.spi2/spi_master/spi2/spi2.0/wakeup                                        u:object_r:sysfs_wakeup:s0
+
+# Charge Speed Limit - Exact resolved hardware paths (Duchamp / MT6897)
+genfscon sysfs /devices/platform/11f01000.i2c/i2c-5/5-0034/11f01000.i2c:mt6375@34:mtk-gauge/power_supply/battery/constant_charge_current u:object_r:sysfs_power_supply:s0
+genfscon sysfs /devices/platform/charger/power_supply/usb/online u:object_r:sysfs_power_supply:s0
+genfscon sysfs /devices/platform/11b72000.i2c/i2c-10/10-0055/power_supply/bms/fastcharge_mode u:object_r:sysfs_power_supply:s0
+
+# Charge Speed Limit - Class symlink paths
+genfscon sysfs /class/power_supply/battery/constant_charge_current u:object_r:sysfs_power_supply:s0
+genfscon sysfs /class/power_supply/usb/online u:object_r:sysfs_power_supply:s0
+genfscon sysfs /class/power_supply/bms/fastcharge_mode u:object_r:sysfs_power_supply:s0
