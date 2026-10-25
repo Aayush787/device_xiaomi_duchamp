@@ -75,6 +75,9 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/libbluetooth_audio_session-v34.so': blob_fixup()
         .replace_needed('libbluetooth_audio_session_aidl.so', 'libbluetooth_audio_session_aidl-v34.so'),
 
+    'vendor/lib64/android.hardware.bluetooth.audio-impl-mediatek.so': blob_fixup()
+        .add_needed('libbluetooth_audio_session_aidl_mtk_shim.so'),
+
     ('vendor/etc/init/hw/init.batterysecret.rc',
      'vendor/etc/init/hw/init.mi_thermald.rc'): blob_fixup()
         .regex_replace('.*seclabel.*\n', ''),
