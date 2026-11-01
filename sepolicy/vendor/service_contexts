@@ -15,3 +15,6 @@ vendor.xiaomi.hardware.aidl.mtdservice.IMTService/default                u:objec
 
 # Sensors
 vendor.xiaomi.sensor.citsensorservice.ICitSensorService/default          u:object_r:hal_sensors_service:s0
+
+#MiuiCamera
+vendor.xiaomi.hardware.misys.common.IMiSysImpl/default    u:object_r:hal_misys_vendor_service:s0
