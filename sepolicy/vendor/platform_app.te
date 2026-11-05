@@ -26,6 +26,7 @@ allow platform_app_36 app_data_file:file execute;
 typeattribute platform_app_36 hal_camera_client;
 typeattribute platform_app_36 hal_graphics_allocator_client;
 typeattribute platform_app_36 vendor_hal_citsensorservice_xiaomi_client;
+typeattribute platform_app_36 halclientdomain;
 
 # Allow platform_app_36 to read vendor camera properties
 get_prop(platform_app_36, vendor_mtk_camera_prop)
