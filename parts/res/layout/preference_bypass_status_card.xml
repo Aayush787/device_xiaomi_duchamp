@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_card_single"
+    android:paddingStart="18dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="18dp"
+    android:paddingBottom="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="68dp"
+        android:orientation="horizontal">
+        <ImageView
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginEnd="18dp"
+            android:contentDescription="@null"
+            android:id="@+id/bypass_status_icon_0"
+            android:src="@drawable/ic_bypass_status_info" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/bypass_status_title_0" android:layout_width="match_parent" android:layout_height="wrap_content" android:textStyle="bold" android:textSize="16sp" android:textColor="?android:attr/textColorPrimary" />
+            <TextView android:id="@+id/bypass_status_summary_0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textSize="14sp" android:textColor="?android:attr/textColorSecondary" />
+        </LinearLayout>
+    </LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="46dp" android:background="?android:attr/colorControlHighlight" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:minHeight="68dp" android:orientation="horizontal">
+        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_marginEnd="18dp" android:contentDescription="@null" android:src="@drawable/ic_bypass_status_charger" android:tint="?android:attr/textColorPrimary" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/bypass_status_title_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:textStyle="bold" android:textSize="16sp" android:textColor="?android:attr/textColorPrimary" />
+            <TextView android:id="@+id/bypass_status_summary_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textSize="14sp" android:textColor="?android:attr/textColorSecondary" />
+        </LinearLayout>
+    </LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="46dp" android:background="?android:attr/colorControlHighlight" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:minHeight="68dp" android:orientation="horizontal">
+        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_marginEnd="18dp" android:contentDescription="@null" android:src="@drawable/ic_bypass_status_command" android:tint="?android:attr/textColorPrimary" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/bypass_status_title_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:textStyle="bold" android:textSize="16sp" android:textColor="?android:attr/textColorPrimary" />
+            <TextView android:id="@+id/bypass_status_summary_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textSize="14sp" android:textColor="?android:attr/textColorSecondary" />
+        </LinearLayout>
+    </LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="46dp" android:background="?android:attr/colorControlHighlight" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:minHeight="68dp" android:orientation="horizontal">
+        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_marginEnd="18dp" android:contentDescription="@null" android:src="@drawable/ic_bypass_status_power" android:tint="?android:attr/textColorPrimary" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/bypass_status_title_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:textStyle="bold" android:textSize="16sp" android:textColor="?android:attr/textColorPrimary" />
+            <TextView android:id="@+id/bypass_status_summary_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textSize="14sp" android:textColor="?android:attr/textColorSecondary" />
+        </LinearLayout>
+    </LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="46dp" android:background="?android:attr/colorControlHighlight" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:minHeight="68dp" android:orientation="horizontal">
+        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_marginEnd="18dp" android:contentDescription="@null" android:src="@drawable/ic_bypass_status_current_limit" android:tint="?android:attr/textColorPrimary" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/bypass_status_title_4" android:layout_width="match_parent" android:layout_height="wrap_content" android:textStyle="bold" android:textSize="16sp" android:textColor="?android:attr/textColorPrimary" />
+            <TextView android:id="@+id/bypass_status_summary_4" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textSize="14sp" android:textColor="?android:attr/textColorSecondary" />
+        </LinearLayout>
+    </LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="46dp" android:background="?android:attr/colorControlHighlight" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:minHeight="68dp" android:orientation="horizontal">
+        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_marginEnd="18dp" android:contentDescription="@null" android:src="@drawable/ic_bypass_status_battery" android:tint="?android:attr/textColorPrimary" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/bypass_status_title_5" android:layout_width="match_parent" android:layout_height="wrap_content" android:textStyle="bold" android:textSize="16sp" android:textColor="?android:attr/textColorPrimary" />
+            <TextView android:id="@+id/bypass_status_summary_5" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textSize="14sp" android:textColor="?android:attr/textColorSecondary" />
+        </LinearLayout>
+    </LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="46dp" android:background="?android:attr/colorControlHighlight" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:minHeight="68dp" android:orientation="horizontal">
+        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_marginEnd="18dp" android:contentDescription="@null" android:src="@drawable/ic_bypass_status_charger" android:tint="?android:attr/textColorPrimary" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/bypass_status_title_6" android:layout_width="match_parent" android:layout_height="wrap_content" android:textStyle="bold" android:textSize="16sp" android:textColor="?android:attr/textColorPrimary" />
+            <TextView android:id="@+id/bypass_status_summary_6" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textSize="14sp" android:textColor="?android:attr/textColorSecondary" />
+        </LinearLayout>
+    </LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="46dp" android:background="?android:attr/colorControlHighlight" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:minHeight="68dp" android:orientation="horizontal">
+        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_marginEnd="18dp" android:contentDescription="@null" android:src="@drawable/ic_bypass_status_power" android:tint="?android:attr/textColorPrimary" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/bypass_status_title_7" android:layout_width="match_parent" android:layout_height="wrap_content" android:textStyle="bold" android:textSize="16sp" android:textColor="?android:attr/textColorPrimary" />
+            <TextView android:id="@+id/bypass_status_summary_7" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textSize="14sp" android:textColor="?android:attr/textColorSecondary" />
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

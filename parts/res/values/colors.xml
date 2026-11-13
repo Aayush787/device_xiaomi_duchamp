@@ -5,4 +5,6 @@
 -->
 <resources>
     <color name="settings_card_bg">@android:color/system_neutral2_100</color>
+    <color name="bypass_reset_bg">#DCE8FF</color>
+    <color name="bypass_reset_fg">#244F9B</color>
 </resources>

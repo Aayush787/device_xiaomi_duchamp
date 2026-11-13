@@ -83,6 +83,14 @@ on post-fs
 on post-fs-data
     wait_for_prop vendor.all.modules.ready 1
 
+    # Bypass Charge
+    wait /proc/mtk_battery_cmd/current_cmd 5
+    wait /proc/mtk_battery_cmd/en_power_path 5
+    chown system system /proc/mtk_battery_cmd/current_cmd
+    chmod 0660 /proc/mtk_battery_cmd/current_cmd
+    chown system system /proc/mtk_battery_cmd/en_power_path
+    chmod 0660 /proc/mtk_battery_cmd/en_power_path
+
     chown system system /mnt/vendor/nvcfg
     chmod 0771 /mnt/vendor/nvcfg
     restorecon_recursive /mnt/vendor/nvcfg

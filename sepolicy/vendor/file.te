@@ -16,3 +16,6 @@ type vendor_sysfs_corecontrol, fs_type, sysfs_type;
 
 # Camera
 type vendor_camera_data_file, data_file_type, file_type;
+
+# Bypass Charge
+type proc_mtk_bypass, fs_type, proc_type;

@@ -46,6 +46,9 @@
 /sys/devices/platform/charger/power_supply/usb/online u:object_r:sysfs_power_supply:s0
 /sys/devices/platform/11b72000\.i2c/i2c-10/10-0055/power_supply/bms/fastcharge_mode u:object_r:sysfs_power_supply:s0
 /sys/class/power_supply/battery/constant_charge_current u:object_r:sysfs_power_supply:s0
+/sys/class/power_supply/battery/input_suspend u:object_r:sysfs_power_supply:s0
+/sys/class/power_supply/battery/charging_enabled u:object_r:sysfs_power_supply:s0
+/sys/class/power_supply/battery/battery_charging_enabled u:object_r:sysfs_power_supply:s0
 /sys/class/power_supply/usb/online u:object_r:sysfs_power_supply:s0
 /sys/class/power_supply/bms/fastcharge_mode u:object_r:sysfs_power_supply:s0
 

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/bypass_title">
+
+    <com.android.settingslib.widget.TopIntroPreference
+        android:key="bypass_top_intro"
+        android:title="@string/bypass_summary"
+        android:persistent="false" />
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="bypass_enable"
+        android:icon="@drawable/ic_bypass_charging_settings"
+        android:title="@string/bypass_enable_title"
+        android:defaultValue="false" />
+
+    <PreferenceCategory
+        android:key="bypass_status_category"
+        android:title="@string/bypass_status_category">
+
+        <com.xiaomi.settings.bypasscharging.BypassStatusCardPreference
+            android:key="bypass_status_card" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="bypass_automation_category"
+        android:title="@string/bypass_automation_category">
+
+        <com.xiaomi.settings.utils.CardSwitchPreference
+            android:key="per_app_bypass_enabled"
+            android:title="@string/bypass_per_app_title"
+            android:summary="@string/bypass_per_app_summary"
+            android:persistent="false"
+            android:defaultValue="false" />
+
+        <Preference
+            android:key="bypass_per_app"
+            android:title="@string/bypass_per_app_apps_title"
+            android:summary="@string/bypass_per_app_summary_none" />
+    </PreferenceCategory>
+
+    <com.xiaomi.settings.bypasscharging.BypassInfoFooterPreference
+        android:key="bypass_footer_note"
+        android:title="@string/bypass_footer_note" />
+
+</PreferenceScreen>

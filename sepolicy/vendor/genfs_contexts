@@ -48,9 +48,36 @@ genfscon sysfs /devices/platform/charger/power_supply/usb/online u:object_r:sysf
 genfscon sysfs /devices/platform/11b72000.i2c/i2c-10/10-0055/power_supply/bms/fastcharge_mode u:object_r:sysfs_power_supply:s0
 
 # Charge Speed Limit - Class symlink paths
+genfscon sysfs /devices/platform/11f01000.i2c/i2c-5/5-0034/11f01000.i2c:mt6375@34:mtk-gauge/power_supply/battery/input_suspend u:object_r:sysfs_power_supply:s0
+genfscon sysfs /devices/platform/11f01000.i2c/i2c-5/5-0034/11f01000.i2c:mt6375@34:mtk-gauge/power_supply/battery/charging_enabled u:object_r:sysfs_power_supply:s0
+genfscon sysfs /devices/platform/11f01000.i2c/i2c-5/5-0034/11f01000.i2c:mt6375@34:mtk-gauge/power_supply/battery/battery_charging_enabled u:object_r:sysfs_power_supply:s0
+
 genfscon sysfs /class/power_supply/battery/constant_charge_current u:object_r:sysfs_power_supply:s0
 genfscon sysfs /class/power_supply/usb/online u:object_r:sysfs_power_supply:s0
 genfscon sysfs /class/power_supply/bms/fastcharge_mode u:object_r:sysfs_power_supply:s0
+genfscon sysfs /class/power_supply/battery/input_suspend u:object_r:sysfs_power_supply:s0
+genfscon sysfs /class/power_supply/battery/charging_enabled u:object_r:sysfs_power_supply:s0
+genfscon sysfs /class/power_supply/battery/battery_charging_enabled u:object_r:sysfs_power_supply:s0
+
+genfscon sysfs /devices/platform/charger/power_supply/usb/real_type u:object_r:sysfs_power_supply:s0
+genfscon sysfs /devices/platform/charger/power_supply/usb/type u:object_r:sysfs_power_supply:s0
+genfscon sysfs /devices/platform/charger/power_supply/usb/voltage_now u:object_r:sysfs_power_supply:s0
+genfscon sysfs /devices/platform/charger/power_supply/usb/input_current_now u:object_r:sysfs_power_supply:s0
+genfscon sysfs /devices/platform/11b72000.i2c/i2c-10/10-006f/power_supply/cp_master/cp_vbus u:object_r:sysfs_power_supply:s0
+genfscon sysfs /devices/platform/11b72000.i2c/i2c-10/10-006f/power_supply/cp_master/cp_ibus u:object_r:sysfs_power_supply:s0
+genfscon sysfs /devices/platform/11b72000.i2c/i2c-10/10-006f/power_supply/cp_master/cp_tdie u:object_r:sysfs_power_supply:s0
+
+genfscon sysfs /class/power_supply/usb/real_type u:object_r:sysfs_power_supply:s0
+genfscon sysfs /class/power_supply/usb/type u:object_r:sysfs_power_supply:s0
+genfscon sysfs /class/power_supply/usb/voltage_now u:object_r:sysfs_power_supply:s0
+genfscon sysfs /class/power_supply/usb/input_current_now u:object_r:sysfs_power_supply:s0
+genfscon sysfs /class/power_supply/cp_master/cp_vbus u:object_r:sysfs_power_supply:s0
+genfscon sysfs /class/power_supply/cp_master/cp_ibus u:object_r:sysfs_power_supply:s0
+genfscon sysfs /class/power_supply/cp_master/cp_tdie u:object_r:sysfs_power_supply:s0
+
+# Bypass Charge
+genfscon proc /mtk_battery_cmd/current_cmd u:object_r:proc_mtk_bypass:s0
+genfscon proc /mtk_battery_cmd/en_power_path u:object_r:proc_mtk_bypass:s0
 
 # Core Control
 genfscon sysfs /devices/system/cpu/cpu0/online u:object_r:vendor_sysfs_corecontrol:s0

@@ -30,19 +30,14 @@ import androidx.preference.PreferenceManager;
 import com.android.settingslib.widget.MainSwitchPreference;
 import com.android.settingslib.widget.SelectorWithWidgetPreference;
 
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
-
 import com.xiaomi.settings.R;
+import com.xiaomi.settings.turbocharging.ChargingUtils;
 
 public class TurboChargingFragment extends PreferenceFragment implements
         Preference.OnPreferenceChangeListener,
         SelectorWithWidgetPreference.OnClickListener {
 
     private static final String TAG = "TurboChargingFragment";
-    private static final String CHARGE_CURRENT_FILE = "/sys/class/power_supply/battery/constant_charge_current";
-    private static final String USB_ONLINE_FILE = "/sys/class/power_supply/usb/online";
     private static final String PREF_TURBO_ENABLED = "turbo_enable";
     private static final String PREF_TURBO_CURRENT = "turbo_current";
 
@@ -141,27 +136,9 @@ public class TurboChargingFragment extends PreferenceFragment implements
 
     private void updateChargeCurrent(boolean turboEnabled) {
         Log.i(TAG, "isTurbo=" + turboEnabled);
-        String defaultValue = "21000000";
-        if (turboEnabled) {
-            String currentValue = PreferenceManager.getDefaultSharedPreferences(getActivity()).getString(PREF_TURBO_CURRENT, "22000000");
-            Log.i(TAG, "currentValue=" + currentValue);
-            writeChargeCurrent(currentValue);
-        } else {
-            writeChargeCurrent(defaultValue);
-        }
-    }
-
-    private void writeChargeCurrent(String value) {
-        try {
-            Integer.parseInt(value);
-            try (BufferedWriter writer = new BufferedWriter(new FileWriter(CHARGE_CURRENT_FILE))) {
-                writer.write(value);
-                Log.i(TAG, "Updated Charging current to " + value);
-            }
-        } catch (NumberFormatException e) {
-            Log.e(TAG, "Invalid charge current value: " + value, e);
-        } catch (IOException e) {
-            Log.e(TAG, "Failed to update charge current", e);
-        }
+        // Route through the controller: while a bypass session is active the
+        // charge-current limit must stay at zero; otherwise the selected turbo
+        // wattage (or the default) is applied.
+        ChargeController.reapply(getActivity());
     }
 }

@@ -37,7 +37,18 @@ on post-fs-data
     chown system system /sys/class/power_supply/bms/fastcharge_mode
     chmod 0664 /sys/class/power_supply/bms/fastcharge_mode
 
+    # Bypass Charge
+    chown system system /sys/class/power_supply/battery/input_suspend
+    chmod 0660 /sys/class/power_supply/battery/input_suspend
+    chown system system /sys/class/power_supply/battery/charging_enabled
+    chmod 0664 /sys/class/power_supply/battery/charging_enabled
+    chown system system /sys/class/power_supply/battery/battery_charging_enabled
+    chmod 0664 /sys/class/power_supply/battery/battery_charging_enabled
+
     restorecon /sys/devices/platform/11f01000.i2c/i2c-5/5-0034/11f01000.i2c:mt6375@34:mtk-gauge/power_supply/battery/constant_charge_current
+    restorecon /sys/devices/platform/11f01000.i2c/i2c-5/5-0034/11f01000.i2c:mt6375@34:mtk-gauge/power_supply/battery/input_suspend
+    restorecon /sys/devices/platform/11f01000.i2c/i2c-5/5-0034/11f01000.i2c:mt6375@34:mtk-gauge/power_supply/battery/charging_enabled
+    restorecon /sys/devices/platform/11f01000.i2c/i2c-5/5-0034/11f01000.i2c:mt6375@34:mtk-gauge/power_supply/battery/battery_charging_enabled
     restorecon /sys/devices/platform/charger/power_supply/usb/online
     restorecon /sys/devices/platform/11b72000.i2c/i2c-10/10-0055/power_supply/bms/fastcharge_mode
 

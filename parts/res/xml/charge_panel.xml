@@ -16,7 +16,7 @@
     <com.android.settingslib.widget.MainSwitchPreference
         android:key="turbo_enable"
         android:title="@string/turbo_enable_title"
-        android:defaultValue="true" />
+        android:defaultValue="false" />
 
     <PreferenceCategory
         android:key="turbo_current_category"

@@ -10,7 +10,14 @@ allow system_app sysfs_therm:file { getattr open read };
 allow system_app sysfs_power_supply:dir r_dir_perms;
 allow system_app sysfs_power_supply:file { rw_file_perms setattr };
 allow system_app sysfs_power_supply:lnk_file r_file_perms;
+# Charge pump telemetry (cp_master) and battery info nodes
 allow system_app sysfs_batteryinfo:dir search;
 
 # Core Control
 allow system_app vendor_sysfs_corecontrol:file rw_file_perms;
+
+# Bypass Charge
+allow system_app proc_battery_cmd:dir { search getattr };
+allow system_app proc_battery_cmd:file rw_file_perms;
+allow system_app proc_type:dir search;
+allow system_app proc_mtk_bypass:file rw_file_perms;

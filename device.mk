@@ -433,3 +433,7 @@ $(call inherit-product, vendor/xiaomi/duchamp/duchamp-vendor.mk)
 
 # Inherit Dolby
 $(call inherit-product, hardware/dolby/dolby.mk)
+
+# Bypass Charge
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/permissions/default-permissions-xiaomi-parts.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/default-permissions/default-permissions-xiaomi-parts.xml

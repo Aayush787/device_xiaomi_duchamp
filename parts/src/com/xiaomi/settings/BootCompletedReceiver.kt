@@ -14,11 +14,15 @@ import android.util.Log
 import android.view.Display;
 import android.view.Display.HdrCapabilities;
 import androidx.preference.PreferenceManager
+import com.xiaomi.settings.bypasscharging.BypassChargingService
 import com.xiaomi.settings.corecontrol.CoreControlProfilePolicy
 import com.xiaomi.settings.display.ColorService
 import com.xiaomi.settings.thermal.ThermalAutoModeService
 import com.xiaomi.settings.thermal.ThermalProfileFragment
 import com.xiaomi.settings.utils.FileUtils
+import com.xiaomi.settings.turbocharging.ChargeController
+import com.xiaomi.settings.turbocharging.PerAppBypassService
+import com.xiaomi.settings.turbocharging.PerAppBypassStore
 import com.xiaomi.settings.turbocharging.TurboChargingService;
 
 class BootCompletedReceiver : BroadcastReceiver() {
@@ -56,12 +60,26 @@ class BootCompletedReceiver : BroadcastReceiver() {
     }
 
     private fun onLockedBootCompleted(context: Context) {
+        // Bypass Charging: safely reset bypass and restore the saved charge
+        // profile before anything else touches the charging nodes.
+        ChargeController.onBoot(context)
+        PerAppBypassStore.setAutoActive(context, false)
+
         // Display
         ColorService.startService(context)
 
         // Start TurboChargingService
         val turboChargingIntent = Intent(context, TurboChargingService::class.java)
         context.startService(turboChargingIntent)
+
+        // Keep the bypass status publisher available for charger
+        // attach/detach events and tile/status-card updates.
+        context.startService(Intent(context, BypassChargingService::class.java))
+
+        // Start the per-app bypass watcher when its automation is armed.
+        if (PerAppBypassStore.isEnabled(context)) {
+            PerAppBypassService.start(context)
+        }
     }
 
     private fun restoreThermalProfile(context: Context) {
