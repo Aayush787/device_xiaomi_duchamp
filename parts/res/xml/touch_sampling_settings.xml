@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/htsr_title">
+
+    <com.android.settingslib.widget.TopIntroPreference
+        android:key="htsr_intro"
+        android:title="@string/htsr_summary"
+        android:persistent="false" />
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="htsr_enabled"
+        android:icon="@drawable/ic_touch_sampling"
+        android:title="@string/htsr_global_title"
+        android:summary="@string/htsr_global_summary"
+        android:persistent="false" />
+
+    <PreferenceCategory
+        android:key="htsr_automation_category"
+        android:title="@string/htsr_per_app_title">
+
+        <com.xiaomi.settings.utils.CardSwitchPreference
+            android:key="per_app_htsr_enabled"
+            android:title="@string/htsr_per_app_enable"
+            android:summary="@string/htsr_per_app_summary"
+            android:persistent="false" />
+
+        <Preference
+            android:key="htsr_per_app_select"
+            android:title="@string/htsr_per_app_apps_title"
+            android:summary="@string/htsr_per_app_summary_none"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="htsr_note"
+        android:title="@string/htsr_footer"
+        android:selectable="false" />
+</PreferenceScreen>

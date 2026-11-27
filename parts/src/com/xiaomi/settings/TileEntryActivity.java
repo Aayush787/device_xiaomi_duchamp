@@ -27,10 +27,12 @@ import androidx.annotation.Nullable;
 
 import com.xiaomi.settings.bypasscharging.BypassChargingActivity;
 import com.xiaomi.settings.thermal.ThermalProfileActivity;
+import com.xiaomi.settings.touchsampling.TouchSamplingActivity;
 
 public class TileEntryActivity extends Activity {
     private static final String TAG = "TileEntryActivity";
     private static final String THERMAL_TILE = "com.xiaomi.settings.thermal.ThermalProfileTileService";
+    private static final String HTSR_TILE = "com.xiaomi.settings.touchsampling.TouchSamplingTileService";
     private static final String BYPASS_TILE = "com.xiaomi.settings.bypasscharging.BypassChargingTileService";
 
     @Override
@@ -50,6 +52,8 @@ public class TileEntryActivity extends Activity {
             intent = new Intent(this, ThermalProfileActivity.class);
         } else if (BYPASS_TILE.equals(sourceClassName)) {
             intent = new Intent(this, BypassChargingActivity.class);
+        } else if (HTSR_TILE.equals(sourceClassName)) {
+            intent = new Intent(this, TouchSamplingActivity.class);
         } else {
             Log.e(TAG, "Unknown tile: " + sourceClassName);
             finish();

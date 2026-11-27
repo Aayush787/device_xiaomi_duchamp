@@ -9,12 +9,12 @@ import android.app.KeyguardManager
 import android.content.Context
 import android.content.SharedPreferences
 import android.os.PowerManager
-import android.widget.Toast
 import androidx.preference.PreferenceManager
 import com.xiaomi.settings.R
 import com.xiaomi.settings.corecontrol.CoreControlProfilePolicy
 import com.xiaomi.settings.utils.FileUtils
 import com.xiaomi.settings.utils.ForegroundAppDetector
+import com.xiaomi.settings.utils.PerAppToastQueue
 
 object PerAppThermalStore {
 
@@ -24,7 +24,6 @@ object PerAppThermalStore {
     private data class ActiveProfile(val profile: Int, val packageName: String? = null)
 
     private var activeProfile: ActiveProfile? = null
-    private var lastToast: Toast? = null
 
     fun getActiveProfile(): Int = activeProfile?.profile
         ?: FileUtils.readLineInt(ThermalProfileFragment.THERMAL_PROFILE_PATH)
@@ -122,11 +121,6 @@ object PerAppThermalStore {
         } else {
             context.getString(R.string.thermalprofile_per_app_released_toast, profile)
         }
-        try {
-            lastToast?.cancel()
-            lastToast = Toast.makeText(context.applicationContext, message, Toast.LENGTH_SHORT).also {
-                it.show()
-            }
-        } catch (_: Exception) {}
+        PerAppToastQueue.show(context, message)
     }
 }
