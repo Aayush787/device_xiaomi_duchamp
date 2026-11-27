@@ -21,3 +21,8 @@ allow system_app proc_battery_cmd:dir { search getattr };
 allow system_app proc_battery_cmd:file rw_file_perms;
 allow system_app proc_type:dir search;
 allow system_app proc_mtk_bypass:file rw_file_perms;
+
+# High touch sampling rate
+allow system_app vendor_sysfs_touch:dir r_dir_perms;
+allow system_app vendor_sysfs_touch:file rw_file_perms;
+allow system_app sysfs_therm:file watch;

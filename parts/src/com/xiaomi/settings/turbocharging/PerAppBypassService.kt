@@ -23,7 +23,6 @@ import android.os.Looper
 import android.os.PowerManager
 import android.os.UserHandle
 import android.util.Log
-import android.widget.Toast
 
 import androidx.preference.PreferenceManager
 
@@ -32,6 +31,7 @@ import com.xiaomi.settings.bypasscharging.BypassChargingActivity
 import com.xiaomi.settings.bypasscharging.BypassChargingService
 import com.xiaomi.settings.bypasscharging.BypassChargingTileService
 import com.xiaomi.settings.utils.ForegroundAppDetector
+import com.xiaomi.settings.utils.PerAppToastQueue
 
 /**
  * Foreground watcher for per-app bypass charging. Turns bypass charging on while
@@ -52,7 +52,6 @@ class PerAppBypassService : Service() {
     private val suppressedPackages = mutableSetOf<String>()
     /** The target app bypass was last turned on for. */
     private var activatedFor: String? = null
-    private var lastToast: Toast? = null
     /** The app whose per-app notification is currently posted. */
     private var notifiedApp: String? = null
 
@@ -201,7 +200,12 @@ class PerAppBypassService : Service() {
             refreshAutoBypassNotification(foreground)
             refreshSessionPublishers()
         } else if (wanted && autoActive) {
-            activatedFor = foreground
+            // A different selected app inherits the active auto session. Announce
+            // the new app once, like the thermal and touch automation do.
+            if (activatedFor != foreground) {
+                activatedFor = foreground
+                showAutoBypassToast(true, foreground)
+            }
             refreshAutoBypassNotification(foreground)
         } else if (!wanted && autoActive) {
             Log.i(TAG, "Disabling bypass charging, $foreground is not a target")
@@ -327,10 +331,7 @@ class PerAppBypassService : Service() {
             } else {
                 getString(R.string.bypass_auto_released_toast, label)
             }
-            val toast = Toast.makeText(this, message, Toast.LENGTH_SHORT)
-            lastToast?.cancel()
-            lastToast = toast
-            toast.show()
+            PerAppToastQueue.show(this, message)
         } catch (_: Exception) {}
     }
 

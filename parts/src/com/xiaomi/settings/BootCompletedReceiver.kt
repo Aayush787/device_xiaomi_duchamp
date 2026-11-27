@@ -19,6 +19,7 @@ import com.xiaomi.settings.corecontrol.CoreControlProfilePolicy
 import com.xiaomi.settings.display.ColorService
 import com.xiaomi.settings.thermal.ThermalAutoModeService
 import com.xiaomi.settings.thermal.ThermalProfileFragment
+import com.xiaomi.settings.touchsampling.TouchSamplingService
 import com.xiaomi.settings.utils.FileUtils
 import com.xiaomi.settings.turbocharging.ChargeController
 import com.xiaomi.settings.turbocharging.PerAppBypassService
@@ -48,6 +49,9 @@ class BootCompletedReceiver : BroadcastReceiver() {
 
         // Restore thermal profile from SharedPreferences
         restoreThermalProfile(context)
+
+        // Restore touch sampling after the thermal profile has been written.
+        TouchSamplingService.updateService(context)
 
         // Re-start thermal automation if it was enabled before reboot
         if (ThermalAutoModeService.isEnabled(context)) {

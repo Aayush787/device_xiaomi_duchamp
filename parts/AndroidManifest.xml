@@ -158,6 +158,42 @@
             </intent-filter>
         </activity>
 
+        <!-- High touch sampling rate -->
+        <activity
+            android:name=".touchsampling.TouchSamplingActivity"
+            android:icon="@drawable/ic_touch_sampling"
+            android:label="@string/htsr_title"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.battery" />
+            <meta-data android:name="com.android.settings.summary"
+                android:resource="@string/htsr_summary" />
+        </activity>
+
+        <activity android:name=".touchsampling.TouchSamplingAppSelectActivity"
+            android:label="@string/htsr_per_app_apps_title"
+            android:exported="false" />
+
+        <service android:name=".touchsampling.TouchSamplingService"
+            android:exported="false" />
+
+        <service android:name=".touchsampling.TouchSamplingTileService"
+            android:icon="@drawable/ic_touch_sampling"
+            android:label="@string/htsr_tile_label"
+            android:exported="true"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data android:name="android.service.quicksettings.ACTIVE_TILE" android:value="true" />
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true" />
+            <meta-data android:name="android.service.quicksettings.TILE_SERVICE_SETTINGS"
+                android:value="com.xiaomi.settings.touchsampling.TouchSamplingActivity" />
+        </service>
+
         <!-- Turbo Charging -->
         <activity
             android:name=".turbocharging.TurboChargingActivity"

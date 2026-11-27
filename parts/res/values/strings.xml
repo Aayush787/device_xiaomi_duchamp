@@ -149,4 +149,25 @@
     <string name="charger_hint_computer">Connected to a computer</string>
     <string name="charger_hint_wall">Connected to a wall charger</string>
     <string name="charger_hint_generic">Charger connected</string>
+    <!-- High touch sampling rate -->
+    <string name="htsr_title">High touch sampling rate</string>
+    <string name="htsr_summary">Increase touch polling for more responsive touch input.</string>
+    <string name="htsr_global_title">Enhanced touch responsiveness</string>
+    <string name="htsr_global_summary">Enable high touch polling for all apps while the screen is on.</string>
+    <string name="htsr_per_app_title">Per-app touch sampling</string>
+    <string name="htsr_per_app_enable">Auto-enable for selected apps</string>
+    <string name="htsr_per_app_summary">Enable high touch polling while a selected app is open, even when the main switch is off.</string>
+    <string name="htsr_per_app_apps_title">Select apps</string>
+    <string name="htsr_per_app_summary_none">No apps selected</string>
+    <string name="htsr_per_app_summary_count">%1$d apps selected</string>
+    <string name="htsr_app_search_hint">Search apps</string>
+    <string name="htsr_footer">Higher touch polling may increase battery consumption. The normal rate is restored when the screen turns off.</string>
+    <string name="htsr_unavailable">Touch sampling control unavailable</string>
+    <string name="htsr_per_app_engaged_toast">High touch sampling enabled for %1$s</string>
+    <string name="htsr_per_app_released_toast">Normal touch sampling restored</string>
+    <string name="htsr_tile_label">Touch boost</string>
+    <string name="htsr_tile_on">On</string>
+    <string name="htsr_tile_pending">Requested</string>
+    <string name="htsr_tile_off">Off</string>
+    <string name="htsr_tile_per_app">Per app</string>
 </resources>
