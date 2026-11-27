@@ -15,8 +15,6 @@ import androidx.preference.PreferenceManager
 import androidx.preference.SwitchPreferenceCompat
 import com.android.settingslib.widget.SelectorWithWidgetPreference
 import com.xiaomi.settings.R
-import com.xiaomi.settings.corecontrol.CoreControlProfilePolicy
-import com.xiaomi.settings.utils.FileUtils
 
 class ThermalProfileFragment : PreferenceFragment(),
     SelectorWithWidgetPreference.OnClickListener,
@@ -25,6 +23,8 @@ class ThermalProfileFragment : PreferenceFragment(),
 
     private lateinit var mSharedPrefs: SharedPreferences
     private lateinit var mSwitchAutoMode: SwitchPreferenceCompat
+    private lateinit var mSwitchPerApp: SwitchPreferenceCompat
+    private lateinit var mPerAppApps: Preference
     private val mProfilePrefs = mutableMapOf<Int, SelectorWithWidgetPreference>()
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
@@ -50,12 +50,23 @@ class ThermalProfileFragment : PreferenceFragment(),
         mSwitchAutoMode.isChecked = mSharedPrefs.getBoolean(PREF_AUTO_MODE, false)
         mSwitchAutoMode.onPreferenceChangeListener = this
 
-        syncFromSysfs()
+        mSwitchPerApp = findPreference(PerAppThermalStore.PREF_ENABLED)!!
+        mSwitchPerApp.isChecked = PerAppThermalStore.isEnabled(activity)
+        mSwitchPerApp.onPreferenceChangeListener = this
+        mPerAppApps = findPreference("thermal_per_app_apps")!!
+        mPerAppApps.setOnPreferenceClickListener {
+            startActivity(Intent(activity, ThermalProfileAppSelectActivity::class.java))
+            true
+        }
+
+        updateUi(PerAppThermalStore.getGlobalProfile(activity))
+        updatePerAppSummary()
     }
 
     override fun onResume() {
         super.onResume()
-        syncFromSysfs()
+        updateUi(PerAppThermalStore.getGlobalProfile(activity))
+        updatePerAppSummary()
         mSharedPrefs.registerOnSharedPreferenceChangeListener(this)
     }
 
@@ -71,11 +82,9 @@ class ThermalProfileFragment : PreferenceFragment(),
     }
 
     override fun onPreferenceChange(preference: Preference, newValue: Any?): Boolean {
-        if (preference == mSwitchAutoMode) {
-            val checked = newValue as Boolean
-            val serviceIntent = Intent(activity, ThermalAutoModeService::class.java)
-            if (checked) activity.startService(serviceIntent)
-            else         activity.stopService(serviceIntent)
+        if (preference == mSwitchAutoMode || preference == mSwitchPerApp) {
+            mSharedPrefs.edit().putBoolean(preference.key, newValue as Boolean).apply()
+            ThermalAutoModeService.updateService(activity)
             return true
         }
         return false
@@ -83,32 +92,22 @@ class ThermalProfileFragment : PreferenceFragment(),
 
     override fun onSharedPreferenceChanged(prefs: SharedPreferences, key: String?) {
         if (key == PREF_THERMAL_PROFILE) {
-            val profile = prefs.getString(PREF_THERMAL_PROFILE, THERMAL_PROFILE_DEFAULT.toString())
-                ?.toIntOrNull() ?: THERMAL_PROFILE_DEFAULT
-            updateUi(profile)
+            updateUi(PerAppThermalStore.getGlobalProfile(activity))
         }
     }
 
     private fun selectProfile(profile: Int) {
-        FileUtils.writeLine(THERMAL_PROFILE_PATH, profile)
-
-        activity?.let {
-            CoreControlProfilePolicy.applyForProfile(it, profile)
-        }
-
-        mSharedPrefs.edit()
-            .putString(PREF_THERMAL_PROFILE, profile.toString())
-            .apply()
-
+        PerAppThermalStore.setGlobalProfile(activity, profile)
         updateUi(profile)
     }
 
-    private fun syncFromSysfs() {
-        val current = FileUtils.readLineInt(THERMAL_PROFILE_PATH)
-        if (mSharedPrefs.getString(PREF_THERMAL_PROFILE, null) != current.toString()) {
-            mSharedPrefs.edit().putString(PREF_THERMAL_PROFILE, current.toString()).apply()
+    private fun updatePerAppSummary() {
+        val count = PerAppThermalStore.count(activity)
+        mPerAppApps.summary = if (count == 0) {
+            getString(R.string.thermalprofile_per_app_summary_none)
+        } else {
+            getString(R.string.thermalprofile_per_app_summary_count, count)
         }
-        updateUi(current)
     }
 
     private fun updateUi(activeProfile: Int) {

@@ -60,6 +60,24 @@
 
     </PreferenceCategory>
 
+    <PreferenceCategory
+        android:key="thermal_per_app_category"
+        android:title="@string/thermalprofile_per_app_title">
+
+        <com.xiaomi.settings.utils.CardSwitchPreference
+            android:key="per_app_thermal_enabled"
+            android:title="@string/thermalprofile_per_app_enable"
+            android:summary="@string/thermalprofile_per_app_summary"
+            android:defaultValue="false" />
+
+        <Preference
+            android:key="thermal_per_app_apps"
+            android:title="@string/thermalprofile_per_app_apps_title"
+            android:summary="@string/thermalprofile_per_app_summary_none"
+            android:dependency="per_app_thermal_enabled" />
+
+    </PreferenceCategory>
+
     <com.android.settingslib.widget.FooterPreference
         android:key="thermal_auto_mode_note"
         android:title="@string/thermalprofile_auto_mode_note"
