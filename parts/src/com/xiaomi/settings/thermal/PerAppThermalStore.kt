@@ -9,7 +9,9 @@ import android.app.KeyguardManager
 import android.content.Context
 import android.content.SharedPreferences
 import android.os.PowerManager
+import android.widget.Toast
 import androidx.preference.PreferenceManager
+import com.xiaomi.settings.R
 import com.xiaomi.settings.corecontrol.CoreControlProfilePolicy
 import com.xiaomi.settings.utils.FileUtils
 import com.xiaomi.settings.utils.ForegroundAppDetector
@@ -18,6 +20,24 @@ object PerAppThermalStore {
 
     const val PREF_ENABLED = "per_app_thermal_enabled"
     private const val PREF_APP_PREFIX = "per_app_thermal_profile_"
+
+    private data class ActiveProfile(val profile: Int, val packageName: String? = null)
+
+    private var activeProfile: ActiveProfile? = null
+    private var lastToast: Toast? = null
+
+    fun getActiveProfile(): Int = activeProfile?.profile
+        ?: FileUtils.readLineInt(ThermalProfileFragment.THERMAL_PROFILE_PATH)
+
+    fun isAppProfileActive(): Boolean = activeProfile?.packageName != null
+
+    fun getProfileName(context: Context, profile: Int): String = context.getString(when (profile) {
+        ThermalProfileFragment.THERMAL_PROFILE_DEFAULT -> R.string.thermalprofile_default
+        ThermalProfileFragment.THERMAL_PROFILE_MPERFORMANCE -> R.string.thermalprofile_performance
+        ThermalProfileFragment.THERMAL_PROFILE_MBATTERY -> R.string.thermalprofile_battery
+        ThermalProfileFragment.THERMAL_PROFILE_MGAME -> R.string.thermalprofile_game
+        else -> R.string.thermalprofile_unknown
+    })
 
     private fun prefs(context: Context): SharedPreferences =
         PreferenceManager.getDefaultSharedPreferences(context)
@@ -58,20 +78,55 @@ object PerAppThermalStore {
         val screenOn = isScreenOn(context)
         val autoMode = prefs(context).getBoolean(ThermalProfileFragment.PREF_AUTO_MODE, false)
         val keyguard = context.getSystemService(KeyguardManager::class.java)
-        val profile = when {
-            !screenOn && autoMode -> ThermalProfileFragment.THERMAL_PROFILE_MBATTERY
+        val global = ActiveProfile(getGlobalProfile(context))
+        val previous = activeProfile
+        val desired = when {
+            !screenOn && autoMode -> ActiveProfile(ThermalProfileFragment.THERMAL_PROFILE_MBATTERY)
             screenOn && isEnabled(context) && keyguard?.isKeyguardLocked != true -> {
-                val pkg = ForegroundAppDetector.getForegroundPackageName(context)
-                getAppProfile(context, pkg) ?: getGlobalProfile(context)
+                val foreground = ForegroundAppDetector.getForegroundPackageName(context)
+                val pkg = if (foreground == "com.android.systemui") previous?.packageName
+                    else foreground
+                val profile = pkg?.let { getAppProfile(context, it) }
+                if (profile != null) ActiveProfile(profile, pkg) else global
             }
-            else -> getGlobalProfile(context)
+            else -> global
         }
 
         val path = ThermalProfileFragment.THERMAL_PROFILE_PATH
-        if (force || FileUtils.readLineInt(path) != profile) {
-            if (FileUtils.writeLine(path, profile.toString())) {
-                CoreControlProfilePolicy.applyForProfile(context, profile)
+        val needsWrite = force || FileUtils.readLineInt(path) != desired.profile
+        if (needsWrite) {
+            if (!FileUtils.writeLine(path, desired.profile.toString())) return
+            CoreControlProfilePolicy.applyForProfile(context, desired.profile)
+        }
+
+        activeProfile = desired
+        if (previous != desired) {
+            ThermalProfileTileService.refresh(context)
+            if (desired.packageName != null || previous?.packageName != null) {
+                showProfileToast(context, desired)
             }
         }
+    }
+
+    private fun showProfileToast(context: Context, active: ActiveProfile) {
+        val profile = getProfileName(context, active.profile)
+        val pkg = active.packageName
+        val message = if (pkg != null) {
+            val label = try {
+                context.packageManager.getApplicationLabel(
+                    context.packageManager.getApplicationInfo(pkg, 0)).toString()
+            } catch (_: Exception) {
+                pkg
+            }
+            context.getString(R.string.thermalprofile_per_app_engaged_toast, profile, label)
+        } else {
+            context.getString(R.string.thermalprofile_per_app_released_toast, profile)
+        }
+        try {
+            lastToast?.cancel()
+            lastToast = Toast.makeText(context.applicationContext, message, Toast.LENGTH_SHORT).also {
+                it.show()
+            }
+        } catch (_: Exception) {}
     }
 }

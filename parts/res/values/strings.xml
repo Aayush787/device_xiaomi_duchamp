@@ -42,6 +42,9 @@
     <string name="thermalprofile_per_app_summary_none">No apps selected. Tap to configure.</string>
     <string name="thermalprofile_per_app_summary_count">%1$d app(s) configured</string>
     <string name="thermalprofile_per_app_global">Use global profile</string>
+    <string name="thermalprofile_per_app_engaged_toast">Per-app thermal: %1$s for %2$s</string>
+    <string name="thermalprofile_per_app_released_toast">Per-app thermal ended \u2014 %1$s active</string>
+    <string name="thermalprofile_tile_per_app">%1$s \u00b7 Per-app</string>
 
     <!-- Core Control -->
     <string name="core_control_title">Core Control</string>
