@@ -5,6 +5,8 @@
  */
 package com.xiaomi.settings.thermal
 
+import android.content.ComponentName
+import android.content.Context
 import android.graphics.drawable.Icon
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
@@ -16,17 +18,22 @@ class ThermalProfileTileService : TileService() {
         private const val THEMRAL_PROFILE_MPERFORMANCE = 6
         private const val THEMRAL_PROFILE_MBATTERY = 1
         private const val THEMRAL_PROFILE_MGAME = 19
+
+        fun refresh(context: Context) {
+            TileService.requestListeningState(context,
+                ComponentName(context, ThermalProfileTileService::class.java))
+        }
     }
 
-    private fun updateUI(profile: Int) {
-        val tile = qsTile
+    private fun updateUI() {
+        val tile = qsTile ?: return
+        val profile = PerAppThermalStore.getActiveProfile()
+        val name = PerAppThermalStore.getProfileName(this, profile)
         tile.label = getString(R.string.thermalprofile_title)
-        tile.subtitle = when (profile) {
-            THEMRAL_PROFILE_DEFAULT -> getString(R.string.thermalprofile_default)
-            THEMRAL_PROFILE_MPERFORMANCE -> getString(R.string.thermalprofile_performance)
-            THEMRAL_PROFILE_MBATTERY -> getString(R.string.thermalprofile_battery)
-            THEMRAL_PROFILE_MGAME -> getString(R.string.thermalprofile_game)
-            else -> getString(R.string.thermalprofile_unknown)
+        tile.subtitle = if (PerAppThermalStore.isAppProfileActive()) {
+            getString(R.string.thermalprofile_tile_per_app, name)
+        } else {
+            name
         }
         tile.icon = Icon.createWithResource(this, when (profile) {
             THEMRAL_PROFILE_DEFAULT -> R.drawable.ic_thermal_default
@@ -41,7 +48,7 @@ class ThermalProfileTileService : TileService() {
 
     override fun onStartListening() {
         super.onStartListening()
-        updateUI(PerAppThermalStore.getGlobalProfile(this))
+        updateUI()
     }
 
     override fun onStopListening() {
@@ -59,6 +66,6 @@ class ThermalProfileTileService : TileService() {
             else -> THEMRAL_PROFILE_DEFAULT
         }
         PerAppThermalStore.setGlobalProfile(this, newThermalProfile)
-        updateUI(newThermalProfile)
+        updateUI()
     }
 }
