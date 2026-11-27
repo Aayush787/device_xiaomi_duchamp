@@ -35,6 +35,14 @@
     <string name="thermalprofile_auto_mode_note">Note: Higher Boost frequencies (GPU over 740MHz and CPU boost frequencies) are available only in Game and Performance mode.</string>
     <string name="thermalprofile_current_mode">Current mode</string>
 
+    <string name="thermalprofile_per_app_title">Per-app thermal profiles</string>
+    <string name="thermalprofile_per_app_enable">Enable per-app thermal profiles</string>
+    <string name="thermalprofile_per_app_summary">Automatically apply app-specific thermal profiles while selected apps are in the foreground.</string>
+    <string name="thermalprofile_per_app_apps_title">App-specific profiles</string>
+    <string name="thermalprofile_per_app_summary_none">No apps selected. Tap to configure.</string>
+    <string name="thermalprofile_per_app_summary_count">%1$d app(s) configured</string>
+    <string name="thermalprofile_per_app_global">Use global profile</string>
+
     <!-- Core Control -->
     <string name="core_control_title">Core Control</string>
     <string name="core_control_summary">Manually enable or disable individual CPU cores</string>

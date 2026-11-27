@@ -92,6 +92,11 @@
             android:exported="false" />
 
         <activity
+            android:name=".thermal.ThermalProfileAppSelectActivity"
+            android:label="@string/thermalprofile_per_app_apps_title"
+            android:exported="false" />
+
+        <activity
             android:name=".TileEntryActivity"
             android:label="@string/app_title"
             android:exported="true">

@@ -49,9 +49,8 @@ class BootCompletedReceiver : BroadcastReceiver() {
         // Restore thermal profile from SharedPreferences
         restoreThermalProfile(context)
 
-        // Re-start the auto mode service if it was enabled before reboot
-        if (PreferenceManager.getDefaultSharedPreferences(context)
-                .getBoolean(ThermalProfileFragment.PREF_AUTO_MODE, false)) {
+        // Re-start thermal automation if it was enabled before reboot
+        if (ThermalAutoModeService.isEnabled(context)) {
             context.startService(Intent(context, ThermalAutoModeService::class.java))
         }
     }

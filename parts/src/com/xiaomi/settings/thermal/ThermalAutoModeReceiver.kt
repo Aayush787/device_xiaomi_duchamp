@@ -10,69 +10,18 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.content.SharedPreferences
-import androidx.preference.PreferenceManager
-import com.xiaomi.settings.corecontrol.CoreControlProfilePolicy
-import com.xiaomi.settings.utils.FileUtils
 
-class ThermalAutoModeReceiver : BroadcastReceiver() {
+class ThermalAutoModeReceiver(private val onScreenChanged: () -> Unit) : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
-        val prefs = PreferenceManager.getDefaultSharedPreferences(context)
-
-        if (!prefs.getBoolean(ThermalProfileFragment.PREF_AUTO_MODE, false)) return
-
-        when (intent.action) {
-            Intent.ACTION_SCREEN_OFF -> {
-                val current = FileUtils.readLineInt(ThermalProfileFragment.THERMAL_PROFILE_PATH)
-                prefs.edit()
-                    .putString(PREF_PROFILE_BEFORE_SLEEP, current.toString())
-                    .apply()
-                applyProfile(
-                    context,
-                    prefs,
-                    ThermalProfileFragment.THERMAL_PROFILE_MBATTERY
-                )
-            }
-            Intent.ACTION_SCREEN_ON -> {
-                val restored = prefs.getString(
-                    PREF_PROFILE_BEFORE_SLEEP,
-                    ThermalProfileFragment.THERMAL_PROFILE_DEFAULT.toString()
-                )?.toIntOrNull() ?: ThermalProfileFragment.THERMAL_PROFILE_DEFAULT
-                applyProfile(context, prefs, restored)
-            }
-        }
-    }
-
-    private fun applyProfile(
-        context: Context,
-        prefs: SharedPreferences,
-        profile: Int
-    ) {
-        val previousProfile = FileUtils.readLineInt(
-            ThermalProfileFragment.THERMAL_PROFILE_PATH
-        )
-
-        FileUtils.writeLine(
-            ThermalProfileFragment.THERMAL_PROFILE_PATH,
-            profile
-        )
-
-        if (previousProfile != profile) {
-            CoreControlProfilePolicy.applyForProfile(context, profile)
-        }
-
-        prefs.edit()
-            .putString(ThermalProfileFragment.PREF_THERMAL_PROFILE, profile.toString())
-            .apply()
+        onScreenChanged()
     }
 
     companion object {
-        const val PREF_PROFILE_BEFORE_SLEEP = "thermal_profile_before_sleep"
-
         fun buildIntentFilter() = IntentFilter().apply {
             addAction(Intent.ACTION_SCREEN_OFF)
             addAction(Intent.ACTION_SCREEN_ON)
+            addAction(Intent.ACTION_USER_PRESENT)
         }
     }
 }
