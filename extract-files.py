@@ -4,6 +4,9 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+import os
+from unittest.mock import patch
+
 from extract_utils.fixups_blob import (
     blob_fixup,
     blob_fixups_user_type,
@@ -52,6 +55,18 @@ _displayservice_ctor_vtable = (
     rb'_ZTCN[A-Za-z0-9_]+E\d+_'
     rb'N7lineage10frameworks14displayservice4V1_01[45]I[A-Za-z0-9_]*E'
 )
+
+def miuicamera_patch(ctx, file, file_path, *args, **kwargs):
+    count = int(os.environ.get('GIT_CONFIG_COUNT', '0'))
+
+    with patch.dict(os.environ, {
+        'GIT_CONFIG_COUNT': str(count + 1),
+        f'GIT_CONFIG_KEY_{count}': 'core.quotePath',
+        f'GIT_CONFIG_VALUE_{count}': 'false',
+    }):
+        blob_fixup().apktool_patch('blob-patches/MIUICamera/').run(
+            ctx, file, file_path)
+
 
 blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/hw/audio.primary.mediatek.so': blob_fixup()
@@ -276,7 +291,7 @@ blob_fixups: blob_fixups_user_type = {
         .binary_regex_replace(b'\x08\xad\x40\xf9', b'\x08\xa9\x40\xf9'),
 
     'system_ext/priv-app/MiuiCamera/MiuiCamera.apk': blob_fixup()
-        .apktool_patch('blob-patches/MIUICamera/')
+        .call(miuicamera_patch, need_tmp_dir=False)
         .call(lambda ctx, file, file_path, *args, **kwargs: run_cmd(['split', '--bytes=20M', '-d', file_path, f'{file_path}.part'])),
 
     'vendor/lib64/mt6897/lib3a.awb.core.so': blob_fixup()
