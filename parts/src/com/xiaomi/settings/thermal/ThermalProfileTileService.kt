@@ -18,8 +18,8 @@ class ThermalProfileTileService : TileService() {
     companion object {
         private const val THEMRAL_PROFILE_PATH = "/sys/class/thermal/thermal_message/sconfig"
         private const val THEMRAL_PROFILE_DEFAULT = 50
-        private const val THEMRAL_PROFILE_MPERFORMANCE = 18
-        private const val THEMRAL_PROFILE_MBATTERY = 700
+        private const val THEMRAL_PROFILE_MPERFORMANCE = 6
+        private const val THEMRAL_PROFILE_MBATTERY = 1
         private const val THEMRAL_PROFILE_MGAME = 19
     }
 

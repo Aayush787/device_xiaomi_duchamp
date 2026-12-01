@@ -122,8 +122,8 @@ class ThermalProfileFragment : PreferenceFragment(),
         const val PREF_THERMAL_PROFILE         = "thermal_profile"
         const val PREF_AUTO_MODE               = "thermal_auto_mode"
         const val THERMAL_PROFILE_DEFAULT      = 50
-        const val THERMAL_PROFILE_MPERFORMANCE = 18
-        const val THERMAL_PROFILE_MBATTERY     = 700
+        const val THERMAL_PROFILE_MPERFORMANCE = 6
+        const val THERMAL_PROFILE_MBATTERY     = 1
         const val THERMAL_PROFILE_MGAME        = 19
 
         private const val KEY_PROFILE_DEFAULT     = "thermal_profile_default"
