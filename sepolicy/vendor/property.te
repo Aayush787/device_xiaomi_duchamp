@@ -20,3 +20,6 @@ vendor_public_prop(vendor_camera_sensor_prop)
 
 # CitSensor
 vendor_internal_prop(vendor_hal_citsensorservice_xiaomi_prop)
+
+# Camera ISP application profile selection
+vendor_internal_prop(vendor_camera_appcontrol_prop)
