@@ -31,3 +31,6 @@ hal_client_domain(mtk_hal_camera, hal_neuralnetworks)
 
 dontaudit mtk_hal_camera default_prop:file read;
 dontaudit mtk_hal_camera unlabeled:filesystem getattr;
+
+# Allow dynamic ISP application profile selection
+set_prop(mtk_hal_camera, vendor_camera_appcontrol_prop)
