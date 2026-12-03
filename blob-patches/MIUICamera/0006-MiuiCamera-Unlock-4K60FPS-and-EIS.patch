@@ -1,0 +1,126 @@
+From 04c5cda717185cc784a9362f8f6ae93aae2fdc4b Mon Sep 17 00:00:00 2001
+From: Aayush787 <crazyaayush787@gmail.com>
+Date: Thu, 3 Dec 2026 09:06:30 +0000
+Subject: [PATCH 6/8] MiuiCamera: Unlock 4K60FPS and EIS
+
+Unlock 4K60 video recording for rear cameras and enable
+electronic image stabilization for supported camera IDs.
+
+Preserve stock capability checks for other recording
+configurations.
+
+Signed-off-by: Aayush787 <crazyaayush787@gmail.com>
+---
+ smali/b0/j0.smali         | 38 ++++++++++++++++++++++++++++++++
+ smali_classes2/Z5/e.smali | 46 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 84 insertions(+)
+
+diff --git a/smali/b0/j0.smali b/smali/b0/j0.smali
+index 00db4c49..f2e2fb68 100644
+--- a/smali/b0/j0.smali
++++ b/smali/b0/j0.smali
+@@ -805,6 +805,44 @@
+ .method public static y(IILZ5/d;)Z
+     .locals 3
+ 
++    const/16 v0, 0xf00
++
++    if-ne p0, v0, :infinity_4k60_original
++
++    const/16 v0, 0x870
++
++    if-ne p1, v0, :infinity_4k60_original
++
++    if-eqz p2, :infinity_4k60_original
++
++    iget-object v0, p2, LZ5/d;->d:Landroid/hardware/camera2/CameraCharacteristics;
++
++    if-eqz v0, :infinity_4k60_original
++
++    sget-object v1, Landroid/hardware/camera2/CameraCharacteristics;->LENS_FACING:Landroid/hardware/camera2/CameraCharacteristics$Key;
++
++    invoke-virtual {v0, v1}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    instance-of v1, v0, Ljava/lang/Integer;
++
++    if-eqz v1, :infinity_4k60_original
++
++    check-cast v0, Ljava/lang/Integer;
++
++    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
++
++    move-result v0
++
++    const/4 v1, 0x1
++
++    if-ne v0, v1, :infinity_4k60_original
++
++    return v1
++
++    :infinity_4k60_original
++
+     invoke-static {p2}, LZ5/e;->Z(LZ5/d;)Ljava/util/ArrayList;
+ 
+     move-result-object p2
+diff --git a/smali_classes2/Z5/e.smali b/smali_classes2/Z5/e.smali
+index b7dfe087..e37c1c9e 100644
+--- a/smali_classes2/Z5/e.smali
++++ b/smali_classes2/Z5/e.smali
+@@ -1895,6 +1895,52 @@
+ 
+     if-eqz p2, :cond_6
+ 
++    const/16 v1, 0x8
++
++    if-ne p0, v1, :infinity_eis_original
++
++    const/16 v1, 0x3c
++
++    if-ne p1, v1, :infinity_eis_original
++
++    iget-object v1, p2, LZ5/d;->d:Landroid/hardware/camera2/CameraCharacteristics;
++
++    if-eqz v1, :infinity_eis_original
++
++    invoke-virtual {v1}, Landroid/hardware/camera2/CameraCharacteristics;->getPhysicalCameraIds()Ljava/util/Set;
++
++    move-result-object v1
++
++    invoke-interface {v1}, Ljava/util/Set;->size()I
++
++    move-result v2
++
++    const/4 v3, 0x2
++
++    if-ne v2, v3, :infinity_eis_original
++
++    const-string v2, "0"
++
++    invoke-interface {v1, v2}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
++
++    move-result v2
++
++    if-eqz v2, :infinity_eis_original
++
++    const-string v2, "2"
++
++    invoke-interface {v1, v2}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
++
++    move-result v2
++
++    if-eqz v2, :infinity_eis_original
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :infinity_eis_original
++
+     iget-object v1, p2, LZ5/d;->Z5:[Ljava/lang/Integer;
+ 
+     const-string v2, "CameraCapabilities"
+-- 
+2.43.0
+
