@@ -1,0 +1,110 @@
+From d7c9eededa0fc414cf77f6c89a52b1d49d8953bc Mon Sep 17 00:00:00 2001
+From: Aayush787 <crazyaayush787@gmail.com>
+Date: Thu, 3 Dec 2026 09:12:21 +0000
+Subject: [PATCH 8/8] MiuiCamera: Enable Leica styles and watermarks
+
+Enable Leica Vibrant and Authentic photographic styles
+for duchamp.
+
+Expose the original Leica watermarks and fix the unresolved
+formatting expression in watermark template 89.
+
+Preserve original white watermark backgrounds, cloud filters
+and unrelated camera capabilities.
+
+Signed-off-by: Aayush787 <crazyaayush787@gmail.com>
+---
+ assets/watermarks/leica/89/config.json                    | 2 +-
+ smali/x9/D.smali                                          | 6 +-----
+ smali/x9/H.smali                                          | 2 +-
+ smali_classes4/G7/b.smali                                 | 7 +++++++
+ .../阼阰防陱防阶陱阻阺阩阶阼阺陱阛阪阼阷阾防阯.smali      | 8 ++++++++
+ 5 files changed, 18 insertions(+), 7 deletions(-)
+
+diff --git a/assets/watermarks/leica/89/config.json b/assets/watermarks/leica/89/config.json
+index 85881f48..db897599 100644
+--- a/assets/watermarks/leica/89/config.json
++++ b/assets/watermarks/leica/89/config.json
+@@ -260,7 +260,7 @@
+                           "layout_gravity": "left|center_vertical",
+                           "margin_left": "32dp",
+                           "margin_top": "-1dp",
+-                          "text": "@filter=LEICA ${uppercase_name}",
++                          "text": "LEICA",
+                           "font_ref": "f2"
+                         }
+                       ]
+diff --git a/smali/x9/D.smali b/smali/x9/D.smali
+index 402bcf50..b5dde6f2 100644
+--- a/smali/x9/D.smali
++++ b/smali/x9/D.smali
+@@ -319,11 +319,7 @@
+ 
+     iput-object v14, v5, LKc/a;->h:Ljava/lang/String;
+ 
+-    const-string v14, "limitation"
+-
+-    invoke-virtual {v0, v14}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+-
+-    move-result-object v14
++    const/4 v14, 0x0
+ 
+     iget-object v15, v5, LKc/a;->i:LKc/d;
+ 
+diff --git a/smali/x9/H.smali b/smali/x9/H.smali
+index 35411eca..65f8b527 100644
+--- a/smali/x9/H.smali
++++ b/smali/x9/H.smali
+@@ -595,7 +595,7 @@
+ 
+     :cond_12
+     :goto_f
+-    if-eqz p0, :cond_13
++    goto/16 :cond_13
+ 
+     invoke-virtual {v1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+ 
+diff --git a/smali_classes4/G7/b.smali b/smali_classes4/G7/b.smali
+index 10023398..97c35864 100644
+--- a/smali_classes4/G7/b.smali
++++ b/smali_classes4/G7/b.smali
+@@ -4338,6 +4338,12 @@
+ .method public final s1()Z
+     .locals 1
+ 
++    iget-object v0, p0, LG7/b;->e:L渭渡渣湠渣渧湠渪渫游渧渭渫湠渭渡渣渣渡渠湠渍渡渣渣渡渠;
++
++    instance-of v0, v0, L阼阰防陱防阶陱阻阺阩阶阼阺陱阛阪阼阷阾防阯;
++
++    if-nez v0, :infinity_leica_region
++
+     iget-object p0, p0, LG7/b;->e:L渭渡渣湠渣渧湠渪渫游渧渭渫湠渭渡渣渣渡渠湠渍渡渣渣渡渠;
+ 
+     invoke-virtual {p0}, L渭渡渣湠渣渧湠渪渫游渧渭渫湠渭渡渣渣渡渠湠渍渡渣渣渡渠;->u2()Z
+@@ -4346,6 +4352,7 @@
+ 
+     if-eqz p0, :cond_0
+ 
++    :infinity_leica_region
+     sget-object p0, Lt6/b;->r:Ljava/lang/String;
+ 
+     const-string v0, "NoMadrid"
+diff --git a/smali_classes4/阼阰防陱防阶陱阻阺阩阶阼阺陱阛阪阼阷阾防阯.smali b/smali_classes4/阼阰防陱防阶陱阻阺阩阶阼阺陱阛阪阼阷阾防阯.smali
+index 0b5793de..0e62f0e9 100644
+--- a/smali_classes4/阼阰防陱防阶陱阻阺阩阶阼阺陱阛阪阼阷阾防阯.smali
++++ b/smali_classes4/阼阰防陱防阶陱阻阺阩阶阼阺陱阛阪阼阷阾防阯.smali
+@@ -1605,3 +1605,11 @@
+ 
+     return v0
+ .end method
++
++.method public P3()Z
++    .locals 1
++
++    const/4 v0, 0x1
++
++    return v0
++.end method
+-- 
+2.43.0
+

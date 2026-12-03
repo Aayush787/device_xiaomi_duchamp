@@ -1,0 +1,130 @@
+From 5c07541340b1520e87a15fee2d0bef1150a9ba09 Mon Sep 17 00:00:00 2001
+From: Aayush787 <crazyaayush787@gmail.com>
+Date: Thu, 3 Dec 2026 09:09:17 +0000
+Subject: [PATCH 7/8] MiuiCamera: Enhance photo capture
+
+Unlock Super JPEG quality, Dynamic Shots and Motion Capture.
+
+Disable Auto Night by default while retaining user control
+and the original Night mode implementation.
+
+Signed-off-by: Aayush787 <crazyaayush787@gmail.com>
+---
+ smali/com/android/camera/data/data/j.smali        |  7 +++++++
+ smali/com/android/camera/data/data/s.smali        |  2 +-
+ smali_classes2/u2/g.smali                         | 10 +---------
+ smali_classes2/w2/a.smali                         |  2 +-
+ smali_classes4/Bf/a.smali                         | 15 +++++++++++++++
+ ...�阰防陱防阶陱阻阺阩阶阼阺陱阛阪阼阷阾防阯.smali |  8 ++++++++
+ 6 files changed, 33 insertions(+), 11 deletions(-)
+
+diff --git a/smali/com/android/camera/data/data/j.smali b/smali/com/android/camera/data/data/j.smali
+index 6e9e2449..d310a7d3 100644
+--- a/smali/com/android/camera/data/data/j.smali
++++ b/smali/com/android/camera/data/data/j.smali
+@@ -14509,6 +14509,13 @@
+     goto :goto_0
+ 
+     :cond_1
++    sget-object v0, LA/T2;->e:LA/T2;
++
++    if-ne v3, v0, :infinity_jpeg_original
++
++    return-object v3
++
++    :infinity_jpeg_original
+     sget-boolean v0, LG7/b;->i:Z
+ 
+     sget-object v0, LG7/b$b;->a:LG7/b;
+diff --git a/smali/com/android/camera/data/data/s.smali b/smali/com/android/camera/data/data/s.smali
+index 50db88ed..d2029b0f 100644
+--- a/smali/com/android/camera/data/data/s.smali
++++ b/smali/com/android/camera/data/data/s.smali
+@@ -237,7 +237,7 @@
+ 
+     const-string v1, "pref_camera_asd_night_key"
+ 
+-    const/4 v2, 0x1
++    const/4 v2, 0x0
+ 
+     invoke-virtual {v0, v1, v2}, Lea/a;->g(Ljava/lang/String;Z)Z
+ 
+diff --git a/smali_classes2/u2/g.smali b/smali_classes2/u2/g.smali
+index e8023c91..07197b2a 100644
+--- a/smali_classes2/u2/g.smali
++++ b/smali_classes2/u2/g.smali
+@@ -74,15 +74,7 @@
+ 
+     invoke-static {v1, v7}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
+ 
+-    sget-boolean v2, LG7/b;->i:Z
+-
+-    sget-object v2, LG7/b$b;->a:LG7/b;
+-
+-    iget-object v2, v2, LG7/b;->e:L渭渡渣湠渣渧湠渪渫游渧渭渫湠渭渡渣渣渡渠湠渍渡渣渣渡渠;
+-
+-    invoke-virtual {v2}, L渭渡渣湠渣渧湠渪渫游渧渭渫湠渭渡渣渣渡渠湠渍渡渣渣渡渠;->G7()Z
+-
+-    move-result v2
++    const/4 v2, 0x1
+ 
+     if-eqz v2, :cond_0
+ 
+diff --git a/smali_classes2/w2/a.smali b/smali_classes2/w2/a.smali
+index 44291491..e17cc77c 100644
+--- a/smali_classes2/w2/a.smali
++++ b/smali_classes2/w2/a.smali
+@@ -69,7 +69,7 @@
+     :goto_0
+     new-instance v1, Lw2/a;
+ 
+-    sget-object v2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
++    sget-object v2, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+ 
+     const v3, 0x7f140e81
+ 
+diff --git a/smali_classes4/Bf/a.smali b/smali_classes4/Bf/a.smali
+index 7196b302..da42a34a 100644
+--- a/smali_classes4/Bf/a.smali
++++ b/smali_classes4/Bf/a.smali
+@@ -733,6 +733,21 @@
+ 
+     move-result v2
+ 
++    if-nez v2, :infinity_livephoto_original
++
++    const-string v4, "duchamp"
++
++    sget-object v5, Landroid/os/Build;->DEVICE:Ljava/lang/String;
++
++    invoke-virtual {v4, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v4
++
++    if-eqz v4, :infinity_livephoto_original
++
++    const/16 v2, 0x27
++
++    :infinity_livephoto_original
+     const/4 v3, 0x0
+ 
+     invoke-static {v2, v3}, LPc/a;->a(II)Z
+diff --git a/smali_classes4/阼阰防陱防阶陱阻阺阩阶阼阺陱阛阪阼阷阾防阯.smali b/smali_classes4/阼阰防陱防阶陱阻阺阩阶阼阺陱阛阪阼阷阾防阯.smali
+index 3d84d8c9..0b5793de 100644
+--- a/smali_classes4/阼阰防陱防阶陱阻阺阩阶阼阺陱阛阪阼阷阾防阯.smali
++++ b/smali_classes4/阼阰防陱防阶陱阻阺阩阶阼阺陱阛阪阼阷阾防阯.smali
+@@ -1597,3 +1597,11 @@
+ 
+     return p0
+ .end method
++
++.method public o1()I
++    .locals 1
++
++    const/4 v0, 0x4
++
++    return v0
++.end method
+-- 
+2.43.0
+
