@@ -1,0 +1,58 @@
+diff --git a/packages/apps/Settings/src/com/android/settings/display/ColorModePreferenceFragment.java b/packages/apps/Settings/src/com/android/settings/display/ColorModePreferenceFragment.java
+--- a/packages/apps/Settings/src/com/android/settings/display/ColorModePreferenceFragment.java
++++ b/packages/apps/Settings/src/com/android/settings/display/ColorModePreferenceFragment.java
+@@ -227,13 +227,19 @@
+     }
+ 
+     private static final String KEY_DISPLAY_ENGINE_CATEGORY = "display_engine_category";
++
++    private static boolean isDisplayEngineSupported(Context context) {
++        // Reality Display Engine causes white screen on Duchamp (MT6897).
++        return !"duchamp".equalsIgnoreCase(android.os.Build.DEVICE)
++                && ColorDisplayManager.isColorTransformAccelerated(context);
++    }
+ 
+     @Override
+     public void updateCandidates() {
+         super.updateCandidates();
+ 
+         PreferenceScreen screen = getPreferenceScreen();
+-        if (ColorDisplayManager.isColorTransformAccelerated(screen.getContext())
++        if (isDisplayEngineSupported(screen.getContext())
+                 && screen.findPreference(KEY_DISPLAY_ENGINE_CATEGORY) == null) {
+             getPreferenceManager().inflateFromResource(
+                     screen.getContext(), R.xml.display_engine_settings, screen);
+@@ -441,7 +447,7 @@
+                     final SearchIndexableResource colorModeXml = new SearchIndexableResource(context);
+                     colorModeXml.xmlResId = R.xml.color_mode_settings;
+                     resources.add(colorModeXml);
+-                    if (ColorDisplayManager.isColorTransformAccelerated(context)) {
++                    if (isDisplayEngineSupported(context)) {
+                         final SearchIndexableResource displayEngineXml =
+                                 new SearchIndexableResource(context);
+                         displayEngineXml.xmlResId = R.xml.display_engine_settings;
+diff --git a/frameworks/base/services/core/java/com/android/server/display/color/DisplayEngineController.java b/frameworks/base/services/core/java/com/android/server/display/color/DisplayEngineController.java
+--- a/frameworks/base/services/core/java/com/android/server/display/color/DisplayEngineController.java
++++ b/frameworks/base/services/core/java/com/android/server/display/color/DisplayEngineController.java
+@@ -123,6 +123,8 @@
+     @Override
+     public boolean isAvailable(Context context) {
+-        return ColorDisplayManager.isColorTransformAccelerated(context);
++        // Reality Display Engine causes white screen on Duchamp (MT6897).
++        return !"duchamp".equalsIgnoreCase(android.os.Build.DEVICE)
++                && ColorDisplayManager.isColorTransformAccelerated(context);
+     }
+ 
+     public void updateBalance(Context context, int userId) {
+diff --git a/frameworks/base/services/core/java/com/android/server/display/color/ColorDisplayService.java b/frameworks/base/services/core/java/com/android/server/display/color/ColorDisplayService.java
+--- a/frameworks/base/services/core/java/com/android/server/display/color/ColorDisplayService.java
++++ b/frameworks/base/services/core/java/com/android/server/display/color/ColorDisplayService.java
+@@ -1982,4 +1982,8 @@
+                 case MSG_APPLY_UPDATE_DISPLAY_ENGINE:
++                    // The settings observer can send this message even when unsupported.
++                    if (!mDisplayEngineController.isAvailable(getContext())) {
++                        break;
++                    }
+                     mDisplayEngineController.updateBalance(getContext(), mCurrentUser);
+                     applyTint(mDisplayEngineController, true);
+                     break;
