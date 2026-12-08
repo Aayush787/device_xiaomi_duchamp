@@ -28,6 +28,13 @@ persist.vendor.debug.collision.dfx=true
 # Thermal
 persist.vendor.tracking.dfs=true
 
+# Attestation
+ro.product.brand_for_attestation=POCO
+ro.product.device_for_attestation=duchamp
+ro.product.manufacturer_for_attestation=Xiaomi
+ro.product.model_for_attestation=2311DRK48G
+ro.product.name_for_attestation=duchamp_global
+
 # SKUs
 ro.product.property_source_order=odm,vendor,product,system_ext,system
 import /odm/etc/duchamp_${ro.boot.hwc}.prop
